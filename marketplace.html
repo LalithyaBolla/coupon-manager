@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coupon Marketplace - Coupon Manager</title>
+  <style>
+    /* Global Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Navigation */
+    .navbar {
+      background: white;
+      padding: 15px 0;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #4CAF50;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #555;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: #4CAF50;
+      background-color: #f0f8f0;
+    }
+
+    /* Cards */
+    .card {
+      background: white;
+      padding: 25px;
+      margin-bottom: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #45a049;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+
+    /* Form Elements */
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"],
+    input[type="number"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+      font-size: 16px;
+    }
+
+    /* Coupon Styles */
+    #marketplaceList .coupon,
+    #sellCouponsList .coupon {
+      padding: 20px;
+      margin-bottom: 15px;
+      border: 1px solid #e0e0e0;
+      border-radius: 10px;
+      background: #fafafa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s ease;
+    }
+
+    #marketplaceList .coupon:hover,
+    #sellCouponsList .coupon:hover {
+      background: #f0f8ff;
+      transform: scale(1.01);
+    }
+
+    /* Expiry highlight */
+    #marketplaceList .coupon.expiring-today,
+    #sellCouponsList .coupon.expiring-today {
+      background: #ffecec;
+      border-left: 4px solid #e74c3c;
+    }
+
+    #marketplaceList .coupon.expiring-soon,
+    #sellCouponsList .coupon.expiring-soon {
+      background: #fff8e1;
+      border-left: 4px solid #f39c12;
+    }
+
+    .coupon-content {
+      flex-grow: 1;
+    }
+
+    .coupon-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .buy-btn, .sell-btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s ease;
+      font-size: 14px;
+    }
+
+    .buy-btn {
+      background: #4CAF50;
+    }
+
+    .buy-btn:hover {
+      background: #45a049;
+      transform: scale(1.05);
+    }
+
+    .sell-btn {
+      background: #3498db;
+    }
+
+    .sell-btn:hover {
+      background: #2980b9;
+      transform: scale(1.05);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #666;
+      padding: 40px;
+      font-style: italic;
+      background: #f9f9f9;
+      border-radius: 10px;
+      border: 2px dashed #ddd;
+    }
+
+    .marketplace-section {
+      margin-bottom: 30px;
+    }
+
+    .marketplace-section h2 {
+      margin-bottom: 20px;
+      color: #2C3E50;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #f0f0f0;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+      }
+      
+      .nav-links a {
+        text-align: center;
+      }
+      
+      .coupon {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      
+      .coupon-actions {
+        margin-top: 15px;
+        align-self: stretch;
+        justify-content: space-between;
+      }
+      
+      .coupon-actions button {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">🎟️ Coupon Manager</div>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add-coupon.html">Add Coupon</a>
+        <a href="my-coupons.html">My Coupons</a>
+        <a href="marketplace.html" class="active">Marketplace</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Coupon Marketplace</h1>
+
+    <div class="card">
+      <h2>Buy Coupons</h2>
+      <input type="text" id="searchMarketplace" placeholder="🔍 Search marketplace...">
+      <select id="filterMarketplace">
+        <option value="all">All Categories</option>
+        <option value="food">Food</option>
+        <option value="shopping">Shopping</option>
+        <option value="travel">Travel</option>
+        <option value="entertainment">Entertainment</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h2>Available Coupons for Purchase</h2>
+      <div id="marketplaceList">
+        <p class="empty-state">No coupons available for purchase at the moment.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Sell Your Coupons</h2>
+      <p>Select coupons from your collection to put up for sale:</p>
+      <div id="sellCouponsList">
+        <p class="empty-state">You don't have any coupons that can be sold yet.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/marketplace.js"></script>
+  <script src="js/utility.js"></script>
+</body>
+</html>

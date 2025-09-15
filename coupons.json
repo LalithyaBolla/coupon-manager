@@ -1,0 +1,32 @@
+[
+  {
+    "title": "20% Off Electronics",
+    "code": "ELEC20",
+    "expiry": "2025-08-30",
+    "category": "Amazon"
+  },
+  {
+    "title": "Flat ₹100 Cashback",
+    "code": "CASH100",
+    "expiry": "2025-09-05",
+    "category": "Flipkart"
+  },
+  {
+    "title": "50% Off Food",
+    "code": "FOOD50",
+    "expiry": "2025-08-25",
+    "category": "Swiggy"
+  },
+  {
+    "title": "Free Delivery",
+    "code": "FREEDEL",
+    "expiry": "2025-08-28",
+    "category": "Zomato"
+  },
+  {
+    "title": "₹75 Off on Movies",
+    "code": "MOVIE75",
+    "expiry": "2025-09-10",
+    "category": "BookMyShow"
+  }
+]

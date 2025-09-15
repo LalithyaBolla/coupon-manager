@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - Coupon Manager</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">🎟️ Coupon Manager</div>
+      <div class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="add-coupon.html">Add Coupon</a>
+        <a href="my-coupons.html">My Coupons</a>
+        <a href="marketplace.html">Marketplace</a>
+        <a href="profile.html" class="active">Profile</a>
+        <div id="userNav" class="user-nav">
+          <a href="#" id="logoutBtn">Logout</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1>Your Profile</h1>
+
+    <div class="card">
+      <h2>Personal Information</h2>
+      <form id="profileForm">
+        <input type="text" id="profileFullName" placeholder="Full Name" required>
+        <input type="email" id="profileEmail" placeholder="Email Address" required>
+        <input type="text" id="profileUsername" placeholder="Username" required readonly>
+        <input type="tel" id="profilePhone" placeholder="Phone Number">
+        <button type="submit" class="btn btn-primary">Update Profile</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Account Statistics</h2>
+      <div class="stats">
+        <div class="stat">
+          <h3>Total Coupons</h3>
+          <p id="statTotal">0</p>
+        </div>
+        <div class="stat">
+          <h3>Active Coupons</h3>
+          <p id="statActive">0</p>
+        </div>
+        <div class="stat">
+          <h3>Coupons for Sale</h3>
+          <p id="statForSale">0</p>
+        </div>
+        <div class="stat">
+          <h3>Money Saved</h3>
+          <p id="statSaved">₹0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>
