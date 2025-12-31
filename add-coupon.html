@@ -284,11 +284,25 @@
     <!-- Form to add coupon - Your original design -->
     <div class="card">
       <h2>Add New Coupon</h2>
-      <input type="text" id="title" placeholder="Coupon Title">
-      <input type="text" id="code" placeholder="Coupon Code">
-      <input type="date" id="expiry">
-      <input type="text" id="category" placeholder="App / Category">
-      <div class="checkbox-group">
+      <input type="text" id="title" placeholder="Coupon Title" required>
+      <input type="text" id="code" placeholder="Coupon Code" required>
+      <input type="date" id="expiry" required>
+      <input type="text" id="category" placeholder="App / Category (e.g., Swiggy, Amazon, Zomato)" required>
+      
+      <label style="margin-top: 15px; font-weight: 500; display: block;">Discount Type</label>
+      <select id="discountType" required>
+        <option value="percentage">Percentage (%)</option>
+        <option value="flat">Flat Amount (₹)</option>
+        <option value="free">Free Delivery/Item</option>
+      </select>
+      
+      <input type="number" id="discountValue" placeholder="Discount Value (e.g., 50 for 50% or ₹50)" min="0" step="0.01" required>
+      
+      <input type="number" id="maxDiscount" placeholder="Max Discount (₹) - Leave empty if no limit" min="0" step="0.01">
+      
+      <input type="number" id="minOrder" placeholder="Minimum Order Amount (₹) - Leave empty if no minimum" min="0" step="0.01">
+      
+      <div class="checkbox-group" style="margin-top: 15px;">
         <input type="checkbox" id="isForSale">
         <label for="isForSale">Put this coupon for sale</label>
       </div>
@@ -322,7 +336,7 @@
     </div>
   </div>
 
-  <script src="js/add-coupon.js"></script>
-  <script src="js/utility.js"></script>
+  <script src="add-coupon.js"></script>
+  <script src="utility.js"></script>
 </body>
 </html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Coupon Manager</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+          background-color: #f5f7fa;
+          color: #333;
+          line-height: 1.6;
+          min-height: 100vh;
+          display: flex;
+          flex-direction: column;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+          background-color: #fff;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          padding: 1rem 0;
+        }
+
+        .nav-container {
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+
+        .nav-logo {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #4CAF50;
+        }
+
+        /* Container and Card Styles - WIDER CONTAINER */
+        .container {
+          width: 40%;
+          margin: 0 auto;
+          padding: 0 20px;
+        }
+
+        .auth-container {
+          max-width: 700px; /* Increased width */
+          margin: 60px auto;
+          padding: 0 15px;
+          flex: 1;
+          display: flex;
+          align-items: center;
+        }
+
+        .card {
+          background-color: #fff;
+          border-radius: 8px;
+          box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+          padding: 30px;
+          width: 100%;
+        }
+
+        /* Header Styles */
+        .auth-header {
+          text-align: center;
+          margin-bottom: 25px;
+        }
+
+        .auth-header h2 {
+          color: #2C3E50;
+          margin-bottom: 10px;
+        }
+
+        .auth-header p {
+          color: #7f8c8d;
+        }
+
+        /* Form Styles */
+        .form-group {
+          margin-bottom: 20px;
+          position: relative;
+        }
+
+        input {
+          width: 100%;
+          padding: 12px 15px;
+          border: 1px solid #ddd;
+          border-radius: 4px;
+          font-size: 16px;
+          transition: border-color 0.3s;
+        }
+
+        input:focus {
+          outline: none;
+          border-color: #4CAF50;
+        }
+
+        .password-toggle {
+          position: absolute;
+          right: 15px;
+          top: 50%;
+          transform: translateY(-50%);
+          background: none;
+          border: none;
+          color: #7f8c8d;
+          cursor: pointer;
+          font-size: 14px;
+          z-index: 10; /* Ensure it's above other elements */
+        }
+
+        /* Remove default browser eye icon */
+        input[type="password"]::-ms-reveal,
+        input[type="password"]::-ms-clear {
+          display: none;
+        }
+
+        /* Button Styles */
+        .btn {
+          padding: 12px 20px;
+          border: none;
+          border-radius: 4px;
+          font-size: 16px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+          background-color: #4CAF50;
+          color: white;
+        }
+
+        .btn-primary:hover {
+          background-color: #45a049;
+        }
+
+        .btn-block {
+          width: 100%;
+        }
+
+        /* Footer Styles */
+        .auth-footer {
+          text-align: center;
+          margin-top: 20px;
+          font-size: 14px;
+          color: #7f8c8d;
+        }
+
+        .auth-footer a {
+          color: #4CAF50;
+          text-decoration: none;
+          font-weight: 600;
+        }
+
+        .auth-footer a:hover {
+          text-decoration: underline;
+        }
+
+        /* Error and Success Messages */
+        .error-message {
+          color: #e74c3c;
+          font-size: 14px;
+          margin-top: 5px;
+          display: none;
+        }
+
+        .success-message {
+          color: #2ecc71;
+          font-size: 14px;
+          margin-top: 5px;
+          display: none;
+        }
+
+        /* Loading State */
+        .btn-loading {
+          position: relative;
+          color: transparent;
+        }
+
+        .btn-loading::after {
+          content: "";
+          position: absolute;
+          width: 20px;
+          height: 20px;
+          top: 50%;
+          left: 50%;
+          margin-left: -10px;
+          margin-top: -10px;
+          border: 2px solid #ffffff;
+          border-radius: 50%;
+          border-top-color: transparent;
+          animation: spin 1s ease infinite;
+        }
+
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        /* Additional Options */
+        .form-options {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 20px;
+          font-size: 14px;
+        }
+
+        .remember-me {
+          display: flex;
+          align-items: center;
+        }
+
+        .remember-me input {
+          width: auto;
+          margin-right: 5px;
+        }
+
+        .forgot-password {
+          color: #4CAF50;
+          text-decoration: none;
+        }
+
+        .forgot-password:hover {
+          text-decoration: underline;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+          .auth-container {
+            margin: 20px auto;
+            max-width: 90%;
+          }
+
+          .card {
+            padding: 20px;
+          }
+
+          .form-options {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 10px;
+          }
+        }
+    </style>
+</head>
+<body>
+<div class="navbar">
+    <div class="nav-container">
+        <div class="nav-logo">Coupon Manager</div>
+    </div>
+</div>
+
+<div class="container auth-container">
+    <div class="card">
+        <div class="auth-header">
+            <h2>Welcome Back</h2>
+            <p>Sign in to access your coupons</p>
+        </div>
+        <form id="signinForm">
+            <div class="form-group">
+                <input type="email" id="signinEmail" placeholder="Email Address" required>
+                <div class="error-message" id="signinEmailError">Please enter a valid email address</div>
+            </div>
+            <div class="form-group">
+                <input type="password" id="signinPassword" placeholder="Password" required>
+                <button type="button" class="password-toggle" onclick="togglePassword('signinPassword')">Show</button>
+                <div class="error-message" id="signinPasswordError">Please enter your password</div>
+            </div>
+            <div class="form-options">
+                <div class="remember-me">
+                    <input type="checkbox" id="rememberMe">
+                    <label for="rememberMe">Remember me</label>
+                </div>
+                <a href="#" class="forgot-password">Forgot password?</a>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block" id="signinBtn">Sign In</button>
+        </form>
+        <div class="auth-footer">
+            Don't have an account? <a href="signup.html">Sign Up</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Password visibility toggle
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      const toggleButton = input.nextElementSibling;
+
+      if (input.type === 'password') {
+        input.type = 'text';
+        toggleButton.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        toggleButton.textContent = 'Show';
+      }
+    }
+
+    // Form validation
+    document.getElementById('signinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById('signinEmail').value.trim();
+      const password = document.getElementById('signinPassword').value;
+
+      let isValid = true;
+
+      // Validate email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        document.getElementById('signinEmailError').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('signinEmailError').style.display = 'none';
+      }
+
+      // Validate password
+      if (password === '') {
+        document.getElementById('signinPasswordError').style.display = 'block';
+        isValid = false;
+      } else {
+        document.getElementById('signinPasswordError').style.display = 'none';
+      }
+
+      // If form is valid, simulate submission
+      if (isValid) {
+        const submitBtn = document.getElementById('signinBtn');
+        submitBtn.textContent = 'Signing In...';
+        submitBtn.classList.add('btn-loading');
+        submitBtn.disabled = true;
+
+        // Simulate API call
+        setTimeout(() => {
+          alert('Login successful! Redirecting to dashboard...');
+          window.location.href = 'dashboard.html'; // Redirect to a hypothetical dashboard
+        }, 1500);
+      }
+    });
+
+    // Forgot password functionality
+    document.querySelector('.forgot-password').addEventListener('click', function(e) {
+      e.preventDefault();
+      const email = prompt('Please enter your email address to reset your password:');
+      if (email) {
+        // Simple email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (emailRegex.test(email)) {
+          alert('Password reset instructions have been sent to ' + email);
+        } else {
+          alert('Please enter a valid email address.');
+        }
+      }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+Flask==3.0.0
+flask-cors==4.0.0
+python-dateutil==2.8.2
+requests==2.31.0
+
+# Optional: For advanced NLP features (uncomment if needed)
+# nltk==3.8.1
+# spacy==3.7.2
+# transformers==4.35.0
+# torch==2.1.0
+
+# For production deployment (optional)
+# gunicorn==21.2.0
+# python-dotenv==1.0.0
+

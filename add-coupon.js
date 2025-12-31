@@ -21,10 +21,14 @@ document.addEventListener('DOMContentLoaded', function() {
             const code = document.getElementById('code').value.trim();
             const expiry = document.getElementById('expiry').value;
             const category = document.getElementById('category').value.trim();
+            const discountType = document.getElementById('discountType').value;
+            const discountValue = parseFloat(document.getElementById('discountValue').value);
+            const maxDiscount = document.getElementById('maxDiscount').value ? parseFloat(document.getElementById('maxDiscount').value) : null;
+            const minOrder = document.getElementById('minOrder').value ? parseFloat(document.getElementById('minOrder').value) : null;
             const isForSale = document.getElementById('isForSale').checked;
             const salePrice = document.getElementById('salePrice').value;
             
-            if (!title || !code || !expiry || !category) {
+            if (!title || !code || !expiry || !category || !discountType || isNaN(discountValue)) {
                 alert('Please fill all required fields!');
                 return;
             }
@@ -33,13 +37,18 @@ document.addEventListener('DOMContentLoaded', function() {
             const userCoupons = JSON.parse(localStorage.getItem('userCoupons') || '{}');
             const userCouponList = userCoupons[userId] || [];
             
-            // Add new coupon
+            // Add new coupon with enhanced structure
             const newCoupon = {
                 id: Date.now(),
                 title,
                 code,
                 expiry,
                 category,
+                discountType,
+                discountValue,
+                maxDiscount,
+                minOrder,
+                used: false,
                 isForSale,
                 salePrice: isForSale ? salePrice : null,
                 userId: userId,
@@ -57,6 +66,10 @@ document.addEventListener('DOMContentLoaded', function() {
             document.getElementById('code').value = '';
             document.getElementById('expiry').value = '';
             document.getElementById('category').value = '';
+            document.getElementById('discountType').value = 'percentage';
+            document.getElementById('discountValue').value = '';
+            document.getElementById('maxDiscount').value = '';
+            document.getElementById('minOrder').value = '';
             document.getElementById('isForSale').checked = false;
             document.getElementById('salePriceContainer').style.display = 'none';
             document.getElementById('salePrice').value = '';

@@ -114,3 +114,158 @@ function isExpired(dateStr) {
     expiryDate.setHours(0, 0, 0, 0);
     return expiryDate < today;
 }
+
+// ============================================
+// ENHANCED AI CHATBOT HELPER FUNCTIONS
+// ============================================
+
+// Filter active (non-expired) coupons
+function filterActiveCoupons(coupons) {
+    return coupons.filter(coupon => !isExpired(coupon.expiry));
+}
+
+// Get unused coupons (active and not used)
+function getUnusedCoupons(coupons) {
+    return coupons.filter(coupon => !isExpired(coupon.expiry) && !coupon.used);
+}
+
+// Get coupons expiring within specified days
+function getExpiringCoupons(coupons, days) {
+    return coupons.filter(coupon => {
+        const daysLeft = daysUntil(coupon.expiry);
+        return daysLeft >= 0 && daysLeft <= days;
+    });
+}
+
+// Filter coupons by app/platform
+function filterCouponsByApp(coupons, appName) {
+    const appLower = appName.toLowerCase();
+    return coupons.filter(coupon => {
+        const categoryLower = (coupon.category || '').toLowerCase();
+        const titleLower = (coupon.title || '').toLowerCase();
+        return categoryLower.includes(appLower) || titleLower.includes(appLower);
+    });
+}
+
+// Filter coupons by category
+function filterCouponsByCategory(coupons, category) {
+    const categoryMap = {
+        'food': ['food', 'restaurant', 'dining', 'delivery', 'swiggy', 'zomato', 'eat', 'meal'],
+        'electronics': ['electronics', 'electronic', 'tech', 'gadget', 'mobile', 'laptop', 'phone', 'amazon', 'flipkart'],
+        'fashion': ['fashion', 'clothing', 'apparel', 'wear', 'style', 'myntra', 'ajio'],
+        'shopping': ['shopping', 'shop', 'buy', 'purchase', 'amazon', 'flipkart'],
+        'entertainment': ['entertainment', 'movie', 'cinema', 'theater', 'streaming', 'bookmyshow'],
+        'travel': ['travel', 'flight', 'hotel', 'booking', 'trip', 'makemytrip', 'uber'],
+        'ride': ['ride', 'cab', 'taxi', 'uber', 'ola'],
+        'payment': ['payment', 'wallet', 'paytm', 'phonepe', 'gpay']
+    };
+
+    const keywords = categoryMap[category.toLowerCase()] || [category.toLowerCase()];
+    
+    return coupons.filter(coupon => {
+        const categoryLower = (coupon.category || '').toLowerCase();
+        const titleLower = (coupon.title || '').toLowerCase();
+        return keywords.some(keyword => 
+            categoryLower.includes(keyword) || titleLower.includes(keyword)
+        );
+    });
+}
+
+// Calculate effective discount for a coupon
+function calculateEffectiveDiscount(coupon, orderAmount) {
+    if (!coupon.discountType || !coupon.discountValue) {
+        // Try to extract from title if not explicitly set
+        const title = coupon.title || '';
+        const percentMatch = title.match(/(\d+)%/);
+        const amountMatch = title.match(/₹(\d+)|(\d+)\s*off/i);
+        
+        if (percentMatch) {
+            const percent = parseFloat(percentMatch[1]);
+            const discount = (orderAmount * percent) / 100;
+            return coupon.maxDiscount ? Math.min(discount, coupon.maxDiscount) : discount;
+        } else if (amountMatch) {
+            const amount = parseFloat(amountMatch[1] || amountMatch[2]);
+            return amount;
+        }
+        return 0;
+    }
+
+    if (coupon.minOrder && orderAmount < coupon.minOrder) {
+        return 0; // Not applicable
+    }
+
+    if (coupon.discountType === 'percentage') {
+        const discount = (orderAmount * coupon.discountValue) / 100;
+        return coupon.maxDiscount ? Math.min(discount, coupon.maxDiscount) : discount;
+    } else {
+        return coupon.discountValue;
+    }
+}
+
+// Get best coupon for a specific app/category
+function getBestCoupon(coupons, target, orderAmount = 1000) {
+    let filteredCoupons = filterActiveCoupons(coupons);
+    
+    if (target) {
+        // Try app filter first, then category
+        let appFiltered = filterCouponsByApp(filteredCoupons, target);
+        if (appFiltered.length === 0) {
+            appFiltered = filterCouponsByCategory(filteredCoupons, target);
+        }
+        filteredCoupons = appFiltered;
+    }
+
+    if (filteredCoupons.length === 0) {
+        return null;
+    }
+
+    // Rank by effective discount
+    const ranked = rankCouponsBySavings(filteredCoupons, orderAmount);
+    return ranked[0];
+}
+
+// Rank coupons by savings potential
+function rankCouponsBySavings(coupons, orderAmount = 1000) {
+    return coupons
+        .map(coupon => ({
+            ...coupon,
+            effectiveDiscount: calculateEffectiveDiscount(coupon, orderAmount)
+        }))
+        .filter(coupon => coupon.effectiveDiscount > 0)
+        .sort((a, b) => b.effectiveDiscount - a.effectiveDiscount);
+}
+
+// Format coupon information for display
+function formatCouponInfo(coupon, includeExpiry = false) {
+    const days = daysUntil(coupon.expiry);
+    let expiryText = '';
+    
+    if (includeExpiry) {
+        if (days === 0) {
+            expiryText = ' ⚠️ (Expires today!)';
+        } else if (days === 1) {
+            expiryText = ' ⚠️ (Expires tomorrow!)';
+        } else if (days > 0 && days <= 3) {
+            expiryText = ` ⚠️ (Expires in ${days} days)`;
+        } else if (days > 0) {
+            expiryText = ` (Expires: ${coupon.expiry})`;
+        } else {
+            expiryText = ' ❌ (Expired)';
+        }
+    }
+
+    // Extract discount info from title if available
+    let discountInfo = '';
+    const title = coupon.title || '';
+    const percentMatch = title.match(/(\d+)%/);
+    const amountMatch = title.match(/₹(\d+)|(\d+)\s*off/i);
+    
+    if (percentMatch) {
+        discountInfo = ` (${percentMatch[1]}% off)`;
+    } else if (amountMatch) {
+        const amount = amountMatch[1] || amountMatch[2];
+        discountInfo = ` (₹${amount} off)`;
+    }
+
+    return `🎟️ ${coupon.code}${discountInfo}\n📝 ${coupon.title}\n🏪 ${coupon.category}${expiryText}`;
+}

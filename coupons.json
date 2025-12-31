@@ -3,30 +3,105 @@
     "title": "20% Off Electronics",
     "code": "ELEC20",
     "expiry": "2025-08-30",
-    "category": "Amazon"
+    "category": "Amazon",
+    "discountType": "percentage",
+    "discountValue": 20,
+    "maxDiscount": 500,
+    "minOrder": 1000,
+    "used": false
   },
   {
     "title": "Flat ₹100 Cashback",
     "code": "CASH100",
     "expiry": "2025-09-05",
-    "category": "Flipkart"
+    "category": "Flipkart",
+    "discountType": "amount",
+    "discountValue": 100,
+    "minOrder": 500,
+    "used": false
   },
   {
-    "title": "50% Off Food",
+    "title": "50% Off Food Delivery",
     "code": "FOOD50",
-    "expiry": "2025-08-25",
-    "category": "Swiggy"
+    "expiry": "2025-01-05",
+    "category": "Swiggy",
+    "discountType": "percentage",
+    "discountValue": 50,
+    "maxDiscount": 200,
+    "minOrder": 300,
+    "used": false
   },
   {
-    "title": "Free Delivery",
+    "title": "Free Delivery on Orders",
     "code": "FREEDEL",
-    "expiry": "2025-08-28",
-    "category": "Zomato"
+    "expiry": "2025-01-03",
+    "category": "Zomato",
+    "discountType": "amount",
+    "discountValue": 50,
+    "minOrder": 200,
+    "used": false
   },
   {
-    "title": "₹75 Off on Movies",
+    "title": "₹75 Off Movie Tickets",
     "code": "MOVIE75",
     "expiry": "2025-09-10",
-    "category": "BookMyShow"
+    "category": "BookMyShow",
+    "discountType": "amount",
+    "discountValue": 75,
+    "minOrder": 300,
+    "used": false
+  },
+  {
+    "title": "30% Off Fashion Items",
+    "code": "FASHION30",
+    "expiry": "2025-02-15",
+    "category": "Myntra",
+    "discountType": "percentage",
+    "discountValue": 30,
+    "maxDiscount": 1000,
+    "minOrder": 1500,
+    "used": false
+  },
+  {
+    "title": "₹150 Off Ride Booking",
+    "code": "RIDE150",
+    "expiry": "2025-01-10",
+    "category": "Uber",
+    "discountType": "amount",
+    "discountValue": 150,
+    "minOrder": 400,
+    "used": false
+  },
+  {
+    "title": "25% Off Travel Bookings",
+    "code": "TRAVEL25",
+    "expiry": "2025-03-20",
+    "category": "MakeMyTrip",
+    "discountType": "percentage",
+    "discountValue": 25,
+    "maxDiscount": 2000,
+    "minOrder": 5000,
+    "used": false
+  },
+  {
+    "title": "₹200 Cashback on Payment",
+    "code": "PAY200",
+    "expiry": "2025-01-08",
+    "category": "Paytm",
+    "discountType": "amount",
+    "discountValue": 200,
+    "minOrder": 1000,
+    "used": false
+  },
+  {
+    "title": "40% Off Beauty Products",
+    "code": "BEAUTY40",
+    "expiry": "2025-02-28",
+    "category": "Nykaa",
+    "discountType": "percentage",
+    "discountValue": 40,
+    "maxDiscount": 800,
+    "minOrder": 1200,
+    "used": false
   }
 ]
